@@ -15,7 +15,7 @@ namespace cxx {
 		// https://en.cppreference.com/cpp/language/pimpl
 		std::experimental::propagate_const<
 			std::shared_ptr<
-				stack_impl>> pImpl;
+				stack_impl>> p_impl;
 
 	public:
 		//michal
@@ -81,5 +81,11 @@ Metody cbegin i cend zwracają const_iterator wskazujący odpowiednio na pierwsz
 Iteratory powinny udostępniać operatory przypisania =, porównania == i !=, prefiksowy i postfiksowy ++ oraz dostępu do wartości * i ->. Wszelkie operacje w czasie O(logn)
 .*/
 	}
+
+	struct stack_impl {
+		using global_id_t = size_t;
+		std::map<K, std::map<global_id_t, V>> m_stack;
+		std::map<global_id_t, std::map<global_id_t, V>::iterator> m_push_order;
+	};
 }
 #ENDIF
