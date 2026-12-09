@@ -1,76 +1,81 @@
-#IFNDEF STACK_LIB_H
-#DEFINE STACK_LIB_H
+#ifndef STACK_LIB_H
+#define STACK_LIB_H
 #include <bits/stdc++.h>
 //TODO FIX THE INCLUDES LATER
 
-
 namespace cxx {
-	template <typename K, typename V, typename C>
-	class stack {
-	private:
-		// Class stack uses the PIMPL idiom.
-		// PIMPL allows for easy implementation of COW (copy on write).
-		struct stack_impl;
-		// TODO check if propagate const is the right use case
-		// https://en.cppreference.com/cpp/language/pimpl
-		std::experimental::propagate_const<
-			std::shared_ptr<
-				stack_impl>> p_impl;
+  template <typename K, typename V, typename C = std::less<K>>
+  class stack {
+  private:
+    // Class stack uses the PIMPL idiom.
+    // PIMPL allows for easy implementation of COW (copy on write).
+    struct stack_impl;
+    std::shared_ptr<stack_impl> p_impl;
+    // TODO: remove digression.
+    // https://en.cppreference.com/cpp/language/pimpl
+    // using the experimental features is bad (not portable, etc etc).
 
-	public:
-		//michal
-		//O(1).
-		stack();
-		stack(stack const &);
-		stack(stack &&);
+    // Member p_impl MUST be accessed using these accessors.
+    stack_impl      & impl()       { return *p_impl; }
+    stack_impl const& impl() const { return *p_impl; }
 
-		//tymon
-		//O(1) + O(~components).
-		~stack();
+  public:
+    //michal
+    //O(1).
+    stack();
+    stack(stack const &);
+    stack(stack &&);
 
-		//michal
-		//O(1).
-		stack & operator=(stack);
+    //tymon
+    //O(1) + O(~components).
+    ~stack();
 
-		//tymon
-		//O(log n).
-		void push(K const &, V const &);
+    //michal
+    //O(1).
+    stack & operator=(stack);
 
-		//michal
-		//O(log n).
-		void pop();
+    //tymon
+    //O(log n).
+    void push(K const &, V const &);
 
-		//tymon
-		//O(log n).
-		void pop(K const &);
+    //michal
+    //O(log n).
+    void pop();
 
-		//michal
-		//O(1).
-		std::pair<K const &, V &> front();
-		std::pair<K const &, V const &> front() const;
+    //tymon
+    //O(log n).
+    void pop(K const &);
 
-		//tymon
-		//O(log n).
-		V & front(K const &);
-		V const & front(K const &) const;
+    //michal
+    //O(1).
+    // TODO jest juz pytanie (bez odpowiedzi) na forum moodle.mimuw.edu.pl/mod/forum/discuss.php?d=13060#p27445
+    // stack s1 = stack();
+    // s1.push(cos);
+    // stack s2 = s1;
+    // V v = s1.front().
+    // czy v zmienia s2???
+    // (raczej nie powinno, do momentu odpowiedzi zakladam ze nie)
+    std::pair<K const &, V &> front();
+    std::pair<K const &, V const &> front() const;
 
-		//michal
-		//O(1).
-		size_t size() const;
+    //tymon
+    //O(log n).
+    V & front(K const &);
+    V const & front(K const &) const;
 
-		//tymon
-		//O(1).
-		size_t count(K const &) const;
+    //michal
+    //O(1).
+    size_t size() const;
 
-		//michal
-		//O(log n).
-		size_t count(K const &) const;
+    //tymon
+    //O(log n).
+    size_t count(K const &) const;
 
-		//tymon
-		//O(1).
-		void clear();
-//TODO figure out what the iterators are supposed to be/do/etc.
-		/*
+    //michal
+    //O(1).
+    void clear();
+//TODO figure out what the iterators are supposed to be/do/etc. if it's a struct/class etc etc
+        /*
 Iterator const_iterator umożliwia przeglądanie zbioru kluczy w kolejności określonej przez obiekt funkcyjny typu C. Ten iterator służy jedynie do przeglądania kluczy i za jego pomocą nie wolno modyfikować stosu. Jeśli nie nastąpiło skopiowanie stosu, to iterator pozostaje ważny. Iterator musi spełniać koncept std::forward_iterator. Przeglądanie wszystkich kluczy w czasie O(n)
 .
 
@@ -80,12 +85,24 @@ Metody cbegin i cend zwracają const_iterator wskazujący odpowiednio na pierwsz
 
 Iteratory powinny udostępniać operatory przypisania =, porównania == i !=, prefiksowy i postfiksowy ++ oraz dostępu do wartości * i ->. Wszelkie operacje w czasie O(logn)
 .*/
-	}
+    };
 
-	struct stack_impl {
-		using global_id_t = size_t;
-		std::map<K, std::map<global_id_t, V>> m_stack;
-		std::map<global_id_t, std::map<global_id_t, V>::iterator> m_push_order;
-	};
+  template <typename K, typename V, typename C>
+  struct stack<K, V, C>::stack_impl {
+    // The big idea:
+    // this stack_impl is the PIMPL implementation. the cow_counter is shared_ptr.use_count().
+    // as per
+    // https://www.stroustrup.com/3rd_safe.pdf pages 21-22
+    // a map does not invalidate iterators.
+    // therefore, the m_push_order always has the iterator, and it's valid.
+    // and m_stack has the global_id -> can destroy the m_push_order element.
+    // and m_push_order has the iterator to the key and needs to access only the last m_stack[K]
+    // so iterator and elements can access each other in O(log n)/O(1).
+    using global_id_t = size_t;
+    using stack_map = std::map<K, std::map<global_id_t, V>, C>;
+    stack_map m_stack;
+    std::map<global_id_t, typename stack_map::iterator> m_push_order;
+    size_t global_id = 0;
+  };
 }
-#ENDIF
+#endif
