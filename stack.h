@@ -11,13 +11,14 @@ namespace cxx {
     // PIMPL allows for easy implementation of COW (copy on write).
     struct stack_impl;
     std::shared_ptr<stack_impl> p_impl;
-    // TODO: remove digression.
-    // https://en.cppreference.com/cpp/language/pimpl
-    // using the experimental features is bad (not portable, etc etc).
 
     // Member p_impl MUST be accessed using these accessors.
     stack_impl      & impl()       { return *p_impl; }
     stack_impl const& impl() const { return *p_impl; }
+
+    // This is a helper function that helps reduce code and (mostly) comment clutter.
+    // ASSUMPTION: the caller has saved a copy of p_impl.
+    void detach_if_shared() const;
 
   public:
     //michal
@@ -35,7 +36,7 @@ namespace cxx {
     stack & operator=(stack);
 
     //tymon
-    //O(log n).
+    //O(log n) amortized. (may copy)
     void push(K const &, V const &);
 
     //michal
@@ -43,24 +44,18 @@ namespace cxx {
     void pop();
 
     //tymon
-    //O(log n).
+    //O(log n) amortized. (may copy)
     void pop(K const &);
 
     //michal
     //O(1).
-    // TODO jest juz pytanie (bez odpowiedzi) na forum moodle.mimuw.edu.pl/mod/forum/discuss.php?d=13060#p27445
-    // stack s1 = stack();
-    // s1.push(cos);
-    // stack s2 = s1;
-    // V v = s1.front().
-    // czy v zmienia s2???
-    // (raczej nie powinno, do momentu odpowiedzi zakladam ze nie)
     std::pair<K const &, V &> front();
     std::pair<K const &, V const &> front() const;
 
     //tymon
-    //O(log n).
+    //O(log n) amortized. (may copy)
     V & front(K const &);
+    //O(log n).
     V const & front(K const &) const;
 
     //michal
@@ -74,47 +69,69 @@ namespace cxx {
     //michal
     //O(1).
     void clear();
-//TODO figure out what the iterators are supposed to be/do/etc. if it's a struct/class etc etc
-        /*
-Iterator const_iterator umożliwia przeglądanie zbioru kluczy w kolejności określonej przez obiekt funkcyjny typu C. Ten iterator służy jedynie do przeglądania kluczy i za jego pomocą nie wolno modyfikować stosu. Jeśli nie nastąpiło skopiowanie stosu, to iterator pozostaje ważny. Iterator musi spełniać koncept std::forward_iterator. Przeglądanie wszystkich kluczy w czasie O(n)
-.
 
- 
 
-Metody cbegin i cend zwracają const_iterator wskazujący odpowiednio na pierwszy i za ostatni klucz trzymany na stosie, według kolejności określonej przez obiekt funkcyjny typu C.
-
-Iteratory powinny udostępniać operatory przypisania =, porównania == i !=, prefiksowy i postfiksowy ++ oraz dostępu do wartości * i ->. Wszelkie operacje w czasie O(logn)
-.*/
-    };
+  }; // Class stack.
 
   template <typename K, typename V, typename C>
   struct stack<K, V, C>::stack_impl {
     // The big idea:
-    // this stack_impl is the PIMPL implementation. the cow_counter is shared_ptr.use_count().
-    // as per
-    // https://www.stroustrup.com/3rd_safe.pdf pages 21-22
-    // a map does not invalidate iterators.
-    // therefore, the m_push_order always has the iterator, and it's valid.
-    // and m_stack has the global_id -> can destroy the m_push_order element.
-    // and m_push_order has the iterator to the key and needs to access only the last m_stack[K]
-    // so iterator and elements can access each other in O(log n)/O(1).
+    // Elements are put into two maps, one that holds push-order
+    // and one holding maps of values with homogenous keys.
+    //
+    // Each element, when pushed, is given a per-stack unique monotonically increasing id,
+    // which (combined with iterators inside of order map)
+    // allows for easy and fast cross reference.
+    //
+    // Note: member references_exist is required to prevent modification of unrelated stacks.
+
     using global_id_t = size_t;
     using stack_map = std::map<K, std::map<global_id_t, V>, C>;
+
     stack_map m_stack;
     std::map<global_id_t, typename stack_map::iterator> m_push_order;
-    size_t global_id = 0;
+
+    bool references_exist = false;
+    global_id_t global_id = 0;
+    size_t count = 0;
 
     stack_impl() = default;
 
     stack_impl(stack_impl const& other)
-        : m_stack(other.m_stack), global_id(other.global_id) {
+        : m_stack(other.m_stack), global_id(other.global_id), count(other.count) {
       for (auto it = m_stack.begin(); it != m_stack.end(); ++it) {
         for (auto const& entry : it->second) {
           m_push_order.emplace(entry.first, it);
         }
       }
     }
+
+    void push(K const &, V const &);
+
+    bool contains(K const &);
+    void pop(K const &);
+
+    V       & front(K const &);
+    V const & front(K const &) const;
+
+    size_t count(K const &) const;
   };
+
+  // Methods of stack.
+
+  template <typename K, typename V, typename C>
+  void stack<K, V, C>::detach_if_shared() const {
+    // A copy of the underlying stack is required only if the underlying stack is shared.
+    // (compare with 2, because of the saved copy)
+
+    if (p_impl.use_count() > 2) {
+      p_impl = std::make_shared(*p_impl);
+    }
+  }
+
+  // Destructor implicitly calls std::shared_ptr<> destructor.
+  template <typename K, typename V, typename C>
+  stack<K, V, C>::~stack() {};
 
   template <typename K, typename V, typename C>
   void stack<K, V, C>::pop() {
@@ -132,5 +149,78 @@ Iteratory powinny udostępniać operatory przypisania =, porównania == i !=, pr
     }
     impl().m_push_order.erase(top);
   }
+
+
+  template <typename K, typename V, typename C>
+  void stack<K, V, C>::push(K const &, V const &) {
+    // Save the pointer to the previous stack in case the operation fails.
+    std::shared_ptr<stack_impl> previous_p_impl = p_impl;
+
+    try {
+      detach_if_shared();
+      p_impl->push(K, V);
+    }
+    catch (...) {
+      p_impl = previous_p_impl;
+    }
+  }
+
+  //O(log n).
+  template <typename K, typename V, typename C>
+  void stack<K, V, C>::pop(K const &) {
+    if (!p_impl->contains(K)) {
+      throw std::invalid_argument("Key was not found in the stack!");
+    }
+
+    // Save the pointer to the previous stack in case the operation fails.
+    std::shared_ptr<stack_impl> previous_p_impl = p_impl;
+
+    try {
+      detach_if_shared();
+      p_impl->pop(K);
+    }
+    catch (...) {
+      p_impl = previous_p_impl;
+    }
+  }
+
+  //O(log n). 
+  template <typename K, typename V, typename C>
+  V & stack<K, V, C>::front(K const &) {
+    // Save the pointer to the previous stack in case the operation fails.
+    std::shared_ptr<stack_impl> previous_p_impl = p_impl;
+
+    try {
+      detach_if_shared();
+      return p_impl->front(K);
+    }
+    catch (...) {
+      p_impl = previous_p_impl;
+    }
+  }
+
+  template <typename K, typename V, typename C>
+  V const & stack<K, V, C>::front(K const &) const {
+    return p_impl->front(K);
+  }
+
+  //O(log n).
+  template <typename K, typename V, typename C>
+  size_t stack<K, V, C>::count(K const &) const {
+    return p_impl->count(K);
+  }
+
+  // Methods of stack_impl.
 }
+//TODO figure out what the iterators are supposed to be/do/etc. if it's a struct/class etc etc
+        /*
+Iterator const_iterator umożliwia przeglądanie zbioru kluczy w kolejności określonej przez obiekt funkcyjny typu C. Ten iterator służy jedynie do przeglądania kluczy i za jego pomocą nie wolno modyfikować stosu. Jeśli nie nastąpiło skopiowanie stosu, to iterator pozostaje ważny. Iterator musi spełniać koncept std::forward_iterator. Przeglądanie wszystkich kluczy w czasie O(n)
+.
+
+ 
+
+Metody cbegin i cend zwracają const_iterator wskazujący odpowiednio na pierwszy i za ostatni klucz trzymany na stosie, według kolejności określonej przez obiekt funkcyjny typu C.
+
+Iteratory powinny udostępniać operatory przypisania =, porównania == i !=, prefiksowy i postfiksowy ++ oraz dostępu do wartości * i ->. Wszelkie operacje w czasie O(logn)
+.*/
 #endif
