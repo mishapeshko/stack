@@ -103,6 +103,34 @@ Iteratory powinny udostępniać operatory przypisania =, porównania == i !=, pr
     stack_map m_stack;
     std::map<global_id_t, typename stack_map::iterator> m_push_order;
     size_t global_id = 0;
+
+    stack_impl() = default;
+
+    stack_impl(stack_impl const& other)
+        : m_stack(other.m_stack), global_id(other.global_id) {
+      for (auto it = m_stack.begin(); it != m_stack.end(); ++it) {
+        for (auto const& entry : it->second) {
+          m_push_order.emplace(entry.first, it);
+        }
+      }
+    }
   };
+
+  template <typename K, typename V, typename C>
+  void stack<K, V, C>::pop() {
+    if (!p_impl || p_impl->m_push_order.empty()) {
+      throw std::invalid_argument("stack::pop: stack is empty");
+    }
+    if (p_impl.use_count() > 1) {
+      p_impl = std::make_shared<stack_impl>(*p_impl);
+    }
+    auto top = std::prev(impl().m_push_order.end());
+    auto key_it = top->second;
+    key_it->second.erase(std::prev(key_it->second.end()));
+    if (key_it->second.empty()) {
+      impl().m_stack.erase(key_it);
+    }
+    impl().m_push_order.erase(top);
+  }
 }
 #endif
