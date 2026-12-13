@@ -115,6 +115,7 @@ namespace cxx {
     using global_id_t = size_t;
     using stack_map = std::map<K, std::map<global_id_t, V>, C>;
 
+    // Invariant: if a key is in m_stack, it's associated map is not empty.
     stack_map m_stack;
     std::map<global_id_t, typename stack_map::iterator> m_push_order;
 
@@ -134,15 +135,17 @@ namespace cxx {
       }
     }
 
+    // Upon failure to modify the state, the stack_impl reverts the operations.
     void push(K const &, V const &);
 
-    bool contains(K const &);
-    void pop(K const &);
+    bool contains(K const &) const noexcept;
 
-    V       & front(K const &);
-    V const & front(K const &) const;
+    // ASSUMPTION: supplied key exists in the map. Use method contains for checks.
+    void pop(K const &) noexcept;
+    V       & front(K const &) noexcept;
+    V const & front(K const &) const noexcept;
 
-    size_t count(K const &) const;
+    size_t count(K const &) const noexcept;
   };
 
   // Methods of stack.
@@ -183,13 +186,13 @@ namespace cxx {
 
 
   template <typename K, typename V, typename C>
-  void stack<K, V, C>::push(K const &, V const &) {
+  void stack<K, V, C>::push(K const & k, V const & v) {
     // Save the pointer to the previous stack in case the operation fails.
     std::shared_ptr<stack_impl> previous_p_impl = p_impl;
 
     try {
       detach_if_shared();
-      p_impl->push(K, V);
+      p_impl->push(k, v);
     }
     catch (...) {
       p_impl = previous_p_impl;
@@ -198,8 +201,8 @@ namespace cxx {
 
   //O(log n).
   template <typename K, typename V, typename C>
-  void stack<K, V, C>::pop(K const &) {
-    if (!p_impl->contains(K)) {
+  void stack<K, V, C>::pop(K const & k) {
+    if (!p_impl->contains(k)) {
       throw std::invalid_argument("Key was not found in the stack!");
     }
 
@@ -208,7 +211,7 @@ namespace cxx {
 
     try {
       detach_if_shared();
-      p_impl->pop(K);
+      p_impl->pop(k);
     }
     catch (...) {
       p_impl = previous_p_impl;
@@ -217,13 +220,13 @@ namespace cxx {
 
   //O(log n).
   template <typename K, typename V, typename C>
-  V & stack<K, V, C>::front(K const &) {
+  V & stack<K, V, C>::front(K const & k) {
     // Save the pointer to the previous stack in case the operation fails.
     std::shared_ptr<stack_impl> previous_p_impl = p_impl;
 
     try {
       detach_if_shared();
-      return p_impl->front(K);
+      return p_impl->front(k);
     }
     catch (...) {
       p_impl = previous_p_impl;
@@ -231,14 +234,14 @@ namespace cxx {
   }
 
   template <typename K, typename V, typename C>
-  V const & stack<K, V, C>::front(K const &) const {
-    return p_impl->front(K);
+  V const & stack<K, V, C>::front(K const & k) const {
+    return p_impl->front(k);
   }
 
   //O(log n).
   template <typename K, typename V, typename C>
-  size_t stack<K, V, C>::count(K const &) const {
-    return p_impl->count(K);
+  size_t stack<K, V, C>::count(K const & k) const {
+    return p_impl->count(k);
   }
 
   // O(1)
@@ -314,6 +317,65 @@ namespace cxx {
   }
 
   // Methods of stack_impl.
+
+  template <typename K, typename V, typename C>
+  void stack<K, V, C>::stack_impl::push(K const & k, V const & v) {
+    // If this throws, then the state is not changed (and the caller catches the exception).
+    auto [it, created] = m_stack.try_emplace(k, {});
+    auto &k_key_map = it->second;
+
+    try {
+      k_key_map[global_id] = v;
+    }
+    catch (...) {
+      if (created) {
+        m_stack.erase(it);
+      }
+      throw;
+    }
+
+    // Change the invariants upon success. Modyfying the stack invalidates references.
+    global_id = global_id + 1;
+    references_exist = false;
+  }
+
+  template <typename K, typename V, typename C>
+  void stack<K, V, C>::stack_impl::pop(K const & k) noexcept {
+    auto &k_key_map = m_stack[K];
+    auto &[id, value] = *k_key_map.rbegin();
+
+    // Remove the front-most value with the given key.
+    m_push_order.erase(id);
+
+    // Remove the value and free memory held by the empty key.
+    k_key_map.erase(k_key_map.rbegin());
+    if (k_key_map.empty()) {
+      m_stack.erase(k);
+    }
+  }
+
+  template <typename K, typename V, typename C>
+  bool stack<K, V, C>::stack_impl::contains(K const & k) const noexcept {
+    return m_stack.contains(K);
+  }
+
+  template <typename K, typename V, typename C>
+  V & stack<K, V, C>::stack_impl::front(K const & k) noexcept {
+    references_exist = true;
+    return m_stack[k].rbegin()->second;
+  }
+
+  template <typename K, typename V, typename C>
+  V const & stack<K, V, C>::stack_impl::front(K const & k) const noexcept {
+    return m_stack[k].rbegin()->second;
+  }
+
+  template <typename K, typename V, typename C>
+  stack<K, V, C>::stack_impl::count(K const & k) const noexcept {
+    auto it = m_stack.find(k);
+    return it == m_stack.end() ? 0 : it->second.size();
+  }
+
 }
 
 
