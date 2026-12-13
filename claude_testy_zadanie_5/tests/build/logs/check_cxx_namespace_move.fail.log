@@ -1,0 +1,23 @@
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/compile_checks/cxx_namespace_move.fail.cpp: In function ‘int main()’:
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/compile_checks/cxx_namespace_move.fail.cpp:8:16: error: ‘move’ is not a member of ‘cxx’
+    8 |   int y = cxx::move(x);
+      |                ^~~~
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/compile_checks/cxx_namespace_move.fail.cpp:8:16: note: suggested alternatives:
+In file included from /usr/include/c++/14/bits/hashtable_policy.h:36,
+                 from /usr/include/c++/14/bits/hashtable.h:35,
+                 from /usr/include/c++/14/bits/unordered_map.h:33,
+                 from /usr/include/c++/14/unordered_map:41,
+                 from /usr/include/c++/14/functional:63,
+                 from /home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/build/include/stack.h:5,
+                 from /home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/compile_checks/cxx_namespace_move.fail.cpp:4:
+/usr/include/c++/14/bits/stl_algobase.h:675:5: note:   ‘std::move’
+  675 |     move(_II __first, _II __last, _OI __result)
+      |     ^~~~
+In file included from /usr/include/c++/14/format:55,
+                 from /usr/include/c++/14/ostream:43,
+                 from /usr/include/c++/14/bits/unique_ptr.h:43,
+                 from /usr/include/c++/14/memory:78,
+                 from /home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/build/include/stack.h:8:
+/usr/include/c++/14/bits/ranges_algobase.h:350:30: note:   ‘std::ranges::move’
+  350 |   inline constexpr __move_fn move{};
+      |                              ^~~~

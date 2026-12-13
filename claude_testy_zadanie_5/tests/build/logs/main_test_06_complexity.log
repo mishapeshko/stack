@@ -1,0 +1,21 @@
+In file included from /home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/test_06_complexity.cpp:20:
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/build/include/stack.h: In instantiation of ‘void cxx::stack<K, V, C>::stack_impl::push(const K&, const V&) [with K = tst::Key; V = tst::Value; C = tst::KeyLess]’:
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/build/include/stack.h:209:19:   required from ‘void cxx::stack<K, V, C>::push(const K&, const V&) [with K = tst::Key; V = tst::Value; C = tst::KeyLess]’
+  209 |       p_impl->push(k, v);
+      |       ~~~~~~~~~~~~^~~~~~
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/test_06_complexity.cpp:120:11:   required from here
+  120 |     s.push(Key(permuted(i, n)), Value(i));
+      |     ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/build/include/stack.h:379:12: warning: structured binding declaration set but not used [-Wunused-but-set-variable]
+  379 |       auto [it_kv, created_kv] = k_key_map.try_emplace(global_id, v);
+      |            ^~~~~~~~~~~~~~~~~~~
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/build/include/stack.h: In instantiation of ‘void cxx::stack<K, V, C>::stack_impl::push(const K&, const V&) [with K = int; V = int; C = std::less<int>]’:
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/build/include/stack.h:209:19:   required from ‘void cxx::stack<K, V, C>::push(const K&, const V&) [with K = int; V = int; C = std::less<int>]’
+  209 |       p_impl->push(k, v);
+      |       ~~~~~~~~~~~~^~~~~~
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/test_06_complexity.cpp:273:3:   required from here
+  274 |     s.push(7, static_cast<int>(i));
+      |     ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/build/include/stack.h:379:12: warning: structured binding declaration set but not used [-Wunused-but-set-variable]
+  379 |       auto [it_kv, created_kv] = k_key_map.try_emplace(global_id, v);
+      |            ^~~~~~~~~~~~~~~~~~~

@@ -1,0 +1,5 @@
+OK	header guard (STACK_LIB_H)
+OK	brak „using namespace”
+OK	brak jawnego new/delete
+OK	dołączane nagłówki wyglądają na potrzebne
+OK	poza klasą stack nie ma pomocniczych deklaracji

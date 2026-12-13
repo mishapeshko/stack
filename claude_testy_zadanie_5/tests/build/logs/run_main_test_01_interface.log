@@ -1,0 +1,11 @@
+=== test_01_interface ===
+[ OK ] Szablon cxx::stack<K, V, C> ma domyślny parametr C = std::less<K>  (0.0 ms)
+[ OK ] Interfejs: stack<int, int>  (0.0 ms)
+[ OK ] Interfejs: stack<Key, Value, KeyLess> (V tylko z konstruktorem kopiującym)  (0.0 ms)
+[ OK ] Interfejs: stack<Key, Value> z domyślnym komparatorem  (0.0 ms)
+[ OK ] Interfejs: stack<std::string, std::vector<int>>  (0.0 ms)
+[ OK ] Interfejs: stack<size_t, double, std::greater<size_t>>  (0.0 ms)
+[FAIL] count nie może być noexcept, gdy komparator może zgłosić wyjątek  (0.0 ms)
+       test_01_interface.cpp:401: count(k) wywołuje komparator, który może zgłosić wyjątek – nie może być bezwarunkowo noexcept
+[ OK ] Sugestie dotyczące noexcept (tylko uwagi, nie błędy)  (0.0 ms)
+--- test_01_interface: testów 8, OK 7, błędnych 1 ---

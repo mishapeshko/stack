@@ -1,0 +1,11 @@
+In file included from /home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/compile_checks/global_namespace.cpp:6:
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/build/include/stack.h: In instantiation of ‘void cxx::stack<K, V, C>::stack_impl::push(const K&, const V&) [with K = int; V = int; C = std::less<int>]’:
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/build/include/stack.h:209:19:   required from ‘void cxx::stack<K, V, C>::push(const K&, const V&) [with K = int; V = int; C = std::less<int>]’
+  209 |       p_impl->push(k, v);
+      |       ~~~~~~~~~~~~^~~~~~
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/compile_checks/global_namespace.cpp:80:9:   required from here
+   80 |   s.push(1, 2);
+      |   ~~~~~~^~~~~~
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/build/include/stack.h:379:12: warning: structured binding declaration set but not used [-Wunused-but-set-variable]
+  379 |       auto [it_kv, created_kv] = k_key_map.try_emplace(global_id, v);
+      |            ^~~~~~~~~~~~~~~~~~~

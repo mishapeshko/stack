@@ -1,0 +1,41 @@
+In file included from /home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/test_07_memory.cpp:15:
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/build/include/stack.h: In instantiation of ‘void cxx::stack<K, V, C>::stack_impl::push(const K&, const V&) [with K = tst::Key; V = tst::Value; C = tst::KeyLess]’:
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/build/include/stack.h:209:19:   required from ‘void cxx::stack<K, V, C>::push(const K&, const V&) [with K = tst::Key; V = tst::Value; C = tst::KeyLess]’
+  209 |       p_impl->push(k, v);
+      |       ~~~~~~~~~~~~^~~~~~
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/test_07_memory.cpp:74:11:   required from here
+   74 |     s.push(Key(i % 10), Value(i));
+      |     ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/build/include/stack.h:379:12: warning: structured binding declaration set but not used [-Wunused-but-set-variable]
+  379 |       auto [it_kv, created_kv] = k_key_map.try_emplace(global_id, v);
+      |            ^~~~~~~~~~~~~~~~~~~
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/build/include/stack.h: In instantiation of ‘void cxx::stack<K, V, C>::stack_impl::push(const K&, const V&) [with K = std::__cxx11::basic_string<char>; V = std::vector<std::__cxx11::basic_string<char> >; C = std::less<std::__cxx11::basic_string<char> >]’:
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/build/include/stack.h:209:19:   required from ‘void cxx::stack<K, V, C>::push(const K&, const V&) [with K = std::__cxx11::basic_string<char>; V = std::vector<std::__cxx11::basic_string<char> >; C = std::less<std::__cxx11::basic_string<char> >]’
+  209 |       p_impl->push(k, v);
+      |       ~~~~~~~~~~~~^~~~~~
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/test_07_memory.cpp:296:13:   required from here
+  296 |       s.push(long_text(i % 9), std::vector<std::string>(3, long_text(i)));
+      |       ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/build/include/stack.h:379:12: warning: structured binding declaration set but not used [-Wunused-but-set-variable]
+  379 |       auto [it_kv, created_kv] = k_key_map.try_emplace(global_id, v);
+      |            ^~~~~~~~~~~~~~~~~~~
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/build/include/stack.h: In instantiation of ‘void cxx::stack<K, V, C>::stack_impl::push(const K&, const V&) [with K = int; V = tst::Value; C = std::less<int>]’:
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/build/include/stack.h:209:19:   required from ‘void cxx::stack<K, V, C>::push(const K&, const V&) [with K = int; V = tst::Value; C = std::less<int>]’
+  209 |       p_impl->push(k, v);
+      |       ~~~~~~~~~~~~^~~~~~
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/test_07_memory.cpp:321:17:   required from here
+  321 |       inner.push(i % 3, Value(i));
+      |       ~~~~~~~~~~^~~~~~~~~~~~~~~~~
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/build/include/stack.h:379:12: warning: structured binding declaration set but not used [-Wunused-but-set-variable]
+  379 |       auto [it_kv, created_kv] = k_key_map.try_emplace(global_id, v);
+      |            ^~~~~~~~~~~~~~~~~~~
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/build/include/stack.h: In instantiation of ‘void cxx::stack<K, V, C>::stack_impl::push(const K&, const V&) [with K = int; V = cxx::stack<int, tst::Value>; C = std::less<int>]’:
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/build/include/stack.h:209:19:   required from ‘void cxx::stack<K, V, C>::push(const K&, const V&) [with K = int; V = cxx::stack<int, tst::Value>; C = std::less<int>]’
+  209 |       p_impl->push(k, v);
+      |       ~~~~~~~~~~~~^~~~~~
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/test_07_memory.cpp:324:17:   required from here
+  324 |       outer.push(i % 4, inner);
+      |       ~~~~~~~~~~^~~~~~~~~~~~~~
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/build/include/stack.h:379:12: warning: structured binding declaration set but not used [-Wunused-but-set-variable]
+  379 |       auto [it_kv, created_kv] = k_key_map.try_emplace(global_id, v);
+      |            ^~~~~~~~~~~~~~~~~~~

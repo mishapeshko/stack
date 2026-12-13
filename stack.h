@@ -32,55 +32,45 @@ namespace cxx {
     void detach_if_shared();
 
   public:
-    //michal
     //O(1).
     stack() noexcept;
     stack(stack const &);
     stack(stack &&) noexcept;
 
-    //tymon
     //O(1) + O(~components).
     ~stack();
 
-    //michal
     //O(1).
     stack & operator=(stack) noexcept;
 
-    //tymon
-    //O(log n) amortized. (may copy)
+    //O(log n).
     void push(K const &, V const &);
 
-    //michal
     //O(log n).
     void pop();
 
-    //tymon
-    //O(log n) amortized. (may copy)
+    //O(log n)
     void pop(K const &);
 
-    //michal
     //O(1).
     std::pair<K const &, V &> front();
     std::pair<K const &, V const &> front() const;
 
-    //tymon
-    //O(log n) amortized. (may copy)
-    V & front(K const &);
     //O(log n).
+    V & front(K const &);
     V const & front(K const &) const;
 
-    //michal
     //O(1).
     std::size_t size() const noexcept;
 
-    //tymon
     //O(log n).
     std::size_t count(K const &) const noexcept;
 
-    //michal
     //O(1).
     void clear() noexcept;
 
+    // This class has the implemtation of methods inside of itself.
+    // This breaks style, but they are one liners.
     class const_iterator {
       using map_it = stack_map::const_iterator;
       map_it it{};
@@ -161,11 +151,13 @@ namespace cxx {
     std::pair<K const &, V const &> front() const noexcept;
 
     std::size_t count(K const &) const noexcept;
+
+    void pop() noexcept;
   };
 
   // Methods of stack.
 
-  // If member p_impl is not a valid pointer, make it valid.
+  // If member p_impl is not a valid pointer, make it a valid empty stack.
   template <typename K, typename V, typename C>
   void stack<K, V, C>::ensure_impl_non_null() {
     if (!p_impl) {
@@ -183,31 +175,34 @@ namespace cxx {
     }
   }
 
+  // O(1).
+  template <typename K, typename V, typename C>
+  stack<K, V, C>::stack() noexcept : p_impl(nullptr) {}
+
+  // O(nlogn).
+  template <typename K, typename V, typename C>
+  stack<K, V, C>::stack(stack const & other) :
+    p_impl(other.p_impl && other.p_impl->references_exist
+      ? std::make_shared<stack_impl>(*other.p_impl)
+      : other.p_impl) {}
+
+  // O(1).
+  template <typename K, typename V, typename C>
+  stack<K, V, C>::stack(stack&& other) noexcept : p_impl
+  (std::move(other.p_impl)) {}
+
   // Destructor implicitly calls std::shared_ptr<> destructor.
   template <typename K, typename V, typename C>
   stack<K, V, C>::~stack() {};
 
-  // O(log n)
+  // O(1).
   template <typename K, typename V, typename C>
-  void stack<K, V, C>::pop() {
-    if (!p_impl || p_impl->m_push_order.empty()) {
-      throw std::invalid_argument("stack::pop: stack is empty.");
-    }
-    if (p_impl.use_count() > 1) {
-      p_impl = std::make_shared<stack_impl>(*p_impl);
-    }
-    impl().references_exist = false; // there can't be any other owner
-    auto top = std::prev(impl().m_push_order.end());
-    auto key_it = top->second;
-    key_it->second.erase(std::prev(key_it->second.end())); // deletion
-    // of the last element in the key map (it is sorted via global id)
-    if (key_it->second.empty()) {
-      impl().m_stack.erase(key_it);
-    }
-    impl().m_push_order.erase(top);
+  stack<K, V, C> & stack<K, V, C>::operator=(stack other) noexcept {
+    p_impl.swap(other.p_impl);
+    return *this;
   }
 
-
+  // O(log n).
   template <typename K, typename V, typename C>
   void stack<K, V, C>::push(K const & k, V const & v) {
     ensure_impl_non_null();
@@ -217,6 +212,25 @@ namespace cxx {
     try {
       detach_if_shared();
       p_impl->push(k, v);
+    }
+    catch (...) {
+      p_impl = previous_p_impl;
+      throw;
+    }
+  }
+
+  // O(log n).
+  template <typename K, typename V, typename C>
+  void stack<K, V, C>::pop() {
+    if (!p_impl || 0 == impl().size()) {
+      throw std::invalid_argument("stack::pop: stack is empty.");
+    }
+    // Save the pointer to the previous stack in case the operation fails.
+    std::shared_ptr<stack_impl> previous_p_impl = p_impl;
+
+    try {
+      detach_if_needed();
+      impl().pop();
     }
     catch (...) {
       p_impl = previous_p_impl;
@@ -247,7 +261,9 @@ namespace cxx {
   //O(log n).
   template <typename K, typename V, typename C>
   V & stack<K, V, C>::front(K const & k) {
-    ensure_impl_non_null();
+    if (!p_impl || !impl().contains(k)) {
+      throw std::invalid_argument("stack::front: key not found.");
+    }
     // Save the pointer to the previous stack in case the operation fails.
     std::shared_ptr<stack_impl> previous_p_impl = p_impl;
 
@@ -272,41 +288,53 @@ namespace cxx {
     return p_impl ? impl().count(k) : 0;
   }
 
-  // O(1)
-  template <typename K, typename V, typename C>
-  stack<K, V, C>::stack() noexcept : p_impl(nullptr) {}
 
-  // O(nlogn)
+  // O(log n).
   template <typename K, typename V, typename C>
-  stack<K, V, C>::stack(const stack& other) : p_impl
-  (other.p_impl && other.p_impl->references_exist ?
-  std::make_shared<stack_impl>(*other.p_impl) : other.p_impl) {}
+  std::pair<K const &, V const &> stack<K, V, C>::stack_impl::front() const noexcept {
+    // Member's m_push_order top holds the iterator to the map with latest added key.
+    auto it_last_map = m_push_order.rbegin()->second;
 
-  // O(1)
-  template <typename K, typename V, typename C>
-  stack<K, V, C>::stack(stack&& other) noexcept : p_impl
-  (std::move(other.p_impl)) {}
+    // And this map's end hold's the last value in the stack.
+    auto it_last_k = it_last_map->second.rbegin();
 
-  // O(1)
-  template <typename K, typename V, typename C>
-  stack<K, V, C> & stack<K, V, C>::operator=(stack other) noexcept {
-    p_impl.swap(other.p_impl);
-    return *this;
+    return { it_last_map->first, it_last_k->second };
   }
 
-  // O(1)
+  // O(log n).
+  template <typename K, typename V, typename C>
+  std::pair<K const &, V &> stack<K, V, C>::stack_impl::front() noexcept {
+    references_exist = true;
+    // Member's m_push_order top holds the iterator to the map with latest added key.
+    auto it_last_map = m_push_order.rbegin()->second;
+
+    // And this map's end hold's the last value in the stack.
+    auto it_last_k = it_last_map->second.rbegin();
+
+    return { it_last_map->first, it_last_k->second };
+  }
+  // O(1).
   template <typename K, typename V, typename C>
   std::pair<K const &, V &> stack<K, V, C>::front() {
     if (0 == size()) {
       throw std::invalid_argument("stack::front: stack is empty.");
     }
-    // This front method is not const, a reference may silently change values on the stack.
-    detach_if_shared();
+    // Save the pointer to the previous stack in case the operation fails.
+    std::shared_ptr<stack_impl> previous_p_impl = p_impl;
+
+    try {
+      // This front method is not const, a reference may silently change values on the stack.
+      detach_if_shared();
+    }
+    catch (...) {
+      p_impl = previous_p_impl;
+      throw;
+    }
 
     return impl().front();
   }
 
-  // O(1)
+  // O(1).
   template <typename K, typename V, typename C>
   std::pair<K const &, V const &> stack<K, V, C>::front() const {
     if (0 == size()) {
@@ -317,13 +345,13 @@ namespace cxx {
     return impl().front();
   }
 
-  // O(1)
+  // O(1).
   template <typename K, typename V, typename C>
   std::size_t stack<K, V, C>::size() const noexcept {
     return p_impl ? p_impl->m_push_order.size() : 0;
   }
 
-  // O(n)
+  // O(n).
   template <typename K, typename V, typename C>
   void stack<K, V, C>::clear() noexcept {
     p_impl.reset();
@@ -412,28 +440,18 @@ namespace cxx {
   }
 
   template <typename K, typename V, typename C>
-  std::pair<K const &, V const &> stack<K, V, C>::stack_impl::front() const noexcept {
+  void stack<K, V, C>::stack_impl::pop() const noexcept {
     // Member's m_push_order top holds the iterator to the map with latest added key.
-    auto it_last_map = m_push_order.rbegin()->second;
+    auto &k_key_map = m_push_order.rbegin()->second;
+    k_key_map.erase(std::prev(k_key_map.end()));
+    
+    // Free k_key_map if empty.
+    if (k_key_map.empty()) {
+      m_stack.erase(m_push_order.rbegin()->second);
+    }
 
-    // And this map's end hold's the last value in the stack.
-    auto it_last_k = it_last_map->second.rbegin();
-
-    return { it_last_map->first, it_last_k->second };
+    m_push_order.erase(std::prev(m_push_order.end()));
   }
-
-  template <typename K, typename V, typename C>
-  std::pair<K const &, V &> stack<K, V, C>::stack_impl::front() noexcept {
-    references_exist = true;
-    // Member's m_push_order top holds the iterator to the map with latest added key.
-    auto it_last_map = m_push_order.rbegin()->second;
-
-    // And this map's end hold's the last value in the stack.
-    auto it_last_k = it_last_map->second.rbegin();
-
-    return { it_last_map->first, it_last_k->second };
-  }
-
 }
 
 #endif

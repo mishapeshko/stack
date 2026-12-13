@@ -1,0 +1,44 @@
+In file included from /home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/test_03_iterators.cpp:21:
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/build/include/stack.h: In instantiation of ‘void cxx::stack<K, V, C>::stack_impl::push(const K&, const V&) [with K = tst::Key; V = tst::Value; C = tst::KeyLess]’:
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/build/include/stack.h:209:19:   required from ‘void cxx::stack<K, V, C>::push(const K&, const V&) [with K = tst::Key; V = tst::Value; C = tst::KeyLess]’
+  209 |       p_impl->push(k, v);
+      |       ~~~~~~~~~~~~^~~~~~
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/test_03_iterators.cpp:110:11:   required from here
+  110 |     s.push(Key(k), Value(v));
+      |     ~~~~~~^~~~~~~~~~~~~~~~~~
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/build/include/stack.h:379:12: warning: structured binding declaration set but not used [-Wunused-but-set-variable]
+  379 |       auto [it_kv, created_kv] = k_key_map.try_emplace(global_id, v);
+      |            ^~~~~~~~~~~~~~~~~~~
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/build/include/stack.h: In instantiation of ‘void cxx::stack<K, V, C>::stack_impl::push(const K&, const V&) [with K = int; V = int; C = std::less<int>]’:
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/build/include/stack.h:209:19:   required from ‘void cxx::stack<K, V, C>::push(const K&, const V&) [with K = int; V = int; C = std::less<int>]’
+  209 |       p_impl->push(k, v);
+      |       ~~~~~~~~~~~~^~~~~~
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/test_03_iterators.cpp:145:13:   required from here
+  145 |       s.push(k, r);
+      |       ~~~~~~^~~~~~
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/build/include/stack.h:379:12: warning: structured binding declaration set but not used [-Wunused-but-set-variable]
+  379 |       auto [it_kv, created_kv] = k_key_map.try_emplace(global_id, v);
+      |            ^~~~~~~~~~~~~~~~~~~
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/build/include/stack.h: In instantiation of ‘void cxx::stack<K, V, C>::stack_impl::push(const K&, const V&) [with K = std::__cxx11::basic_string<char>; V = int; C = std::less<std::__cxx11::basic_string<char> >]’:
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/build/include/stack.h:209:19:   required from ‘void cxx::stack<K, V, C>::push(const K&, const V&) [with K = std::__cxx11::basic_string<char>; V = int; C = std::less<std::__cxx11::basic_string<char> >]’
+  209 |       p_impl->push(k, v);
+      |       ~~~~~~~~~~~~^~~~~~
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/test_03_iterators.cpp:190:9:   required from here
+  190 |   s.push("bb", 1);
+      |   ~~~~~~^~~~~~~~~
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/build/include/stack.h:379:12: warning: structured binding declaration set but not used [-Wunused-but-set-variable]
+  379 |       auto [it_kv, created_kv] = k_key_map.try_emplace(global_id, v);
+      |            ^~~~~~~~~~~~~~~~~~~
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/build/include/stack.h: In instantiation of ‘void cxx::stack<K, V, C>::stack_impl::push(const K&, const V&) [with K = tst::Key; V = tst::Value; C = tst::KeyGreater]’:
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/build/include/stack.h:209:19:   required from ‘void cxx::stack<K, V, C>::push(const K&, const V&) [with K = tst::Key; V = tst::Value; C = tst::KeyGreater]’
+  209 |       p_impl->push(k, v);
+      |       ~~~~~~~~~~~~^~~~~~
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/common/helpers.h:334:11:   required from ‘void tst::fill(S&, Model&, const std::vector<std::pair<int, int> >&) [with S = cxx::stack<Key, Value, KeyGreater>]’
+  334 |     s.push(make<typename T::key_type>(k), make<typename T::value_type>(v));
+      |     ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/test_03_iterators.cpp:135:12:   required from here
+  135 |   tst::fill(s, m, {{5, 1}, {1, 2}, {9, 3}, {5, 4}, {3, 5}, {9, 6}, {7, 7}});
+      |   ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/build/include/stack.h:379:12: warning: structured binding declaration set but not used [-Wunused-but-set-variable]
+  379 |       auto [it_kv, created_kv] = k_key_map.try_emplace(global_id, v);
+      |            ^~~~~~~~~~~~~~~~~~~

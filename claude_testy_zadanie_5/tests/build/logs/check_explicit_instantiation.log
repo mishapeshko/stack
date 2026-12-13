@@ -1,0 +1,22 @@
+In file included from /home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/compile_checks/explicit_instantiation.cpp:4:
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/build/include/stack.h: In instantiation of ‘void cxx::stack<K, V, C>::stack_impl::push(const K&, const V&) [with K = minimal::Key; V = minimal::Value; C = minimal::Compare]’:
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/compile_checks/explicit_instantiation.cpp:8:21:   required from here
+    8 | template class cxx::stack<minimal::Key, minimal::Value, minimal::Compare>;
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/build/include/stack.h:379:12: warning: structured binding declaration set but not used [-Wunused-but-set-variable]
+  379 |       auto [it_kv, created_kv] = k_key_map.try_emplace(global_id, v);
+      |            ^~~~~~~~~~~~~~~~~~~
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/build/include/stack.h: In instantiation of ‘void cxx::stack<K, V, C>::stack_impl::push(const K&, const V&) [with K = minimal::Key; V = minimal::Value; C = std::less<minimal::Key>]’:
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/compile_checks/explicit_instantiation.cpp:9:21:   required from here
+    9 | template class cxx::stack<minimal::Key, minimal::Value>;
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/build/include/stack.h:379:12: warning: structured binding declaration set but not used [-Wunused-but-set-variable]
+  379 |       auto [it_kv, created_kv] = k_key_map.try_emplace(global_id, v);
+      |            ^~~~~~~~~~~~~~~~~~~
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/build/include/stack.h: In instantiation of ‘void cxx::stack<K, V, C>::stack_impl::push(const K&, const V&) [with K = int; V = minimal::Value; C = std::less<int>]’:
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/compile_checks/explicit_instantiation.cpp:10:21:   required from here
+   10 | template class cxx::stack<int, minimal::Value>;
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/build/include/stack.h:379:12: warning: structured binding declaration set but not used [-Wunused-but-set-variable]
+  379 |       auto [it_kv, created_kv] = k_key_map.try_emplace(global_id, v);
+      |            ^~~~~~~~~~~~~~~~~~~

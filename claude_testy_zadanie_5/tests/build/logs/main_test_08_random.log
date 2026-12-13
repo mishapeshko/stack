@@ -1,0 +1,119 @@
+In file included from /home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/test_08_random.cpp:25:
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/build/include/stack.h: In instantiation of ‘void cxx::stack<K, V, C>::stack_impl::push(const K&, const V&) [with K = int; V = int; C = std::less<int>]’:
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/build/include/stack.h:209:19:   required from ‘void cxx::stack<K, V, C>::push(const K&, const V&) [with K = int; V = int; C = std::less<int>]’
+  209 |       p_impl->push(k, v);
+      |       ~~~~~~~~~~~~^~~~~~
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/test_08_random.cpp:218:51:   required from ‘bool {anonymous}::Scenario<S>::do_push(int, int, int) [with S = cxx::stack<int, int>]’
+  218 |     Result const r = attempt([&] { stacks_[i].push(key, value); });
+      |                                    ~~~~~~~~~~~~~~~^~~~~~~~~~~~
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/test_08_random.cpp:528:21:   required from ‘bool {anonymous}::Scenario<S>::one_step() [with S = cxx::stack<int, int>]’
+  528 |     case Push: ok = do_push(i, k, v); break;
+      |                     ^~~~~~~
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/test_08_random.cpp:89:12:   required from ‘bool {anonymous}::Scenario<S>::run(int) [with S = cxx::stack<int, int>]’
+   89 |       if (!one_step())
+      |            ^~~~~~~~
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/test_08_random.cpp:577:22:   required from ‘void {anonymous}::run_variant(const char*, bool, bool) [with S = cxx::stack<int, int>]’
+  577 |     if (!scenario.run(steps_per_run()))
+      |          ~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/test_08_random.cpp:599:36:   required from here
+  599 |   run_variant<cxx::stack<int, int>>("stack<int, int>", false, false);
+      |   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/build/include/stack.h:379:12: warning: structured binding declaration set but not used [-Wunused-but-set-variable]
+  379 |       auto [it_kv, created_kv] = k_key_map.try_emplace(global_id, v);
+      |            ^~~~~~~~~~~~~~~~~~~
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/build/include/stack.h: In instantiation of ‘void cxx::stack<K, V, C>::stack_impl::push(const K&, const V&) [with K = long int; V = long long int; C = std::greater<long int>]’:
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/build/include/stack.h:209:19:   required from ‘void cxx::stack<K, V, C>::push(const K&, const V&) [with K = long int; V = long long int; C = std::greater<long int>]’
+  209 |       p_impl->push(k, v);
+      |       ~~~~~~~~~~~~^~~~~~
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/test_08_random.cpp:218:51:   required from ‘bool {anonymous}::Scenario<S>::do_push(int, int, int) [with S = cxx::stack<long int, long long int, std::greater<long int> >]’
+  218 |     Result const r = attempt([&] { stacks_[i].push(key, value); });
+      |                                    ~~~~~~~~~~~~~~~^~~~~~~~~~~~
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/test_08_random.cpp:528:21:   required from ‘bool {anonymous}::Scenario<S>::one_step() [with S = cxx::stack<long int, long long int, std::greater<long int> >]’
+  528 |     case Push: ok = do_push(i, k, v); break;
+      |                     ^~~~~~~
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/test_08_random.cpp:89:12:   required from ‘bool {anonymous}::Scenario<S>::run(int) [with S = cxx::stack<long int, long long int, std::greater<long int> >]’
+   89 |       if (!one_step())
+      |            ^~~~~~~~
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/test_08_random.cpp:577:22:   required from ‘void {anonymous}::run_variant(const char*, bool, bool) [with S = cxx::stack<long int, long long int, std::greater<long int> >]’
+  577 |     if (!scenario.run(steps_per_run()))
+      |          ~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/test_08_random.cpp:603:63:   required from here
+  603 |   run_variant<cxx::stack<long, long long, std::greater<long>>>(
+      |   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+  604 |       "stack<long, long long, greater>", true, false);
+      |       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~          
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/build/include/stack.h:379:12: warning: structured binding declaration set but not used [-Wunused-but-set-variable]
+  379 |       auto [it_kv, created_kv] = k_key_map.try_emplace(global_id, v);
+      |            ^~~~~~~~~~~~~~~~~~~
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/build/include/stack.h: In instantiation of ‘void cxx::stack<K, V, C>::stack_impl::push(const K&, const V&) [with K = tst::Key; V = tst::Value; C = tst::KeyLess]’:
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/build/include/stack.h:209:19:   required from ‘void cxx::stack<K, V, C>::push(const K&, const V&) [with K = tst::Key; V = tst::Value; C = tst::KeyLess]’
+  209 |       p_impl->push(k, v);
+      |       ~~~~~~~~~~~~^~~~~~
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/test_08_random.cpp:218:51:   required from ‘bool {anonymous}::Scenario<S>::do_push(int, int, int) [with S = cxx::stack<tst::Key, tst::Value, tst::KeyLess>]’
+  218 |     Result const r = attempt([&] { stacks_[i].push(key, value); });
+      |                                    ~~~~~~~~~~~~~~~^~~~~~~~~~~~
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/test_08_random.cpp:528:21:   required from ‘bool {anonymous}::Scenario<S>::one_step() [with S = cxx::stack<tst::Key, tst::Value, tst::KeyLess>]’
+  528 |     case Push: ok = do_push(i, k, v); break;
+      |                     ^~~~~~~
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/test_08_random.cpp:89:12:   required from ‘bool {anonymous}::Scenario<S>::run(int) [with S = cxx::stack<tst::Key, tst::Value, tst::KeyLess>]’
+   89 |       if (!one_step())
+      |            ^~~~~~~~
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/test_08_random.cpp:577:22:   required from ‘void {anonymous}::run_variant(const char*, bool, bool) [with S = cxx::stack<tst::Key, tst::Value, tst::KeyLess>]’
+  577 |     if (!scenario.run(steps_per_run()))
+      |          ~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/test_08_random.cpp:608:62:   required from here
+  608 |   run_variant<cxx::stack<tst::Key, tst::Value, tst::KeyLess>>(
+      |   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+  609 |       "stack<Key, Value, KeyLess>", false, false);
+      |       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~             
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/build/include/stack.h:379:12: warning: structured binding declaration set but not used [-Wunused-but-set-variable]
+  379 |       auto [it_kv, created_kv] = k_key_map.try_emplace(global_id, v);
+      |            ^~~~~~~~~~~~~~~~~~~
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/build/include/stack.h: In instantiation of ‘void cxx::stack<K, V, C>::stack_impl::push(const K&, const V&) [with K = tst::Key; V = tst::Value; C = tst::KeyGreater]’:
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/build/include/stack.h:209:19:   required from ‘void cxx::stack<K, V, C>::push(const K&, const V&) [with K = tst::Key; V = tst::Value; C = tst::KeyGreater]’
+  209 |       p_impl->push(k, v);
+      |       ~~~~~~~~~~~~^~~~~~
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/test_08_random.cpp:218:51:   required from ‘bool {anonymous}::Scenario<S>::do_push(int, int, int) [with S = cxx::stack<tst::Key, tst::Value, tst::KeyGreater>]’
+  218 |     Result const r = attempt([&] { stacks_[i].push(key, value); });
+      |                                    ~~~~~~~~~~~~~~~^~~~~~~~~~~~
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/test_08_random.cpp:528:21:   required from ‘bool {anonymous}::Scenario<S>::one_step() [with S = cxx::stack<tst::Key, tst::Value, tst::KeyGreater>]’
+  528 |     case Push: ok = do_push(i, k, v); break;
+      |                     ^~~~~~~
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/test_08_random.cpp:89:12:   required from ‘bool {anonymous}::Scenario<S>::run(int) [with S = cxx::stack<tst::Key, tst::Value, tst::KeyGreater>]’
+   89 |       if (!one_step())
+      |            ^~~~~~~~
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/test_08_random.cpp:577:22:   required from ‘void {anonymous}::run_variant(const char*, bool, bool) [with S = cxx::stack<tst::Key, tst::Value, tst::KeyGreater>]’
+  577 |     if (!scenario.run(steps_per_run()))
+      |          ~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/test_08_random.cpp:618:65:   required from here
+  618 |   run_variant<cxx::stack<tst::Key, tst::Value, tst::KeyGreater>>(
+      |   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+  619 |       "stack<Key, Value, KeyGreater> + wyjątki", true, true);
+      |       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~     
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/build/include/stack.h:379:12: warning: structured binding declaration set but not used [-Wunused-but-set-variable]
+  379 |       auto [it_kv, created_kv] = k_key_map.try_emplace(global_id, v);
+      |            ^~~~~~~~~~~~~~~~~~~
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/build/include/stack.h: In instantiation of ‘void cxx::stack<K, V, C>::stack_impl::push(const K&, const V&) [with K = tst::Key; V = tst::Value; C = std::less<tst::Key>]’:
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/build/include/stack.h:209:19:   required from ‘void cxx::stack<K, V, C>::push(const K&, const V&) [with K = tst::Key; V = tst::Value; C = std::less<tst::Key>]’
+  209 |       p_impl->push(k, v);
+      |       ~~~~~~~~~~~~^~~~~~
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/test_08_random.cpp:218:51:   required from ‘bool {anonymous}::Scenario<S>::do_push(int, int, int) [with S = cxx::stack<tst::Key, tst::Value>]’
+  218 |     Result const r = attempt([&] { stacks_[i].push(key, value); });
+      |                                    ~~~~~~~~~~~~~~~^~~~~~~~~~~~
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/test_08_random.cpp:528:21:   required from ‘bool {anonymous}::Scenario<S>::one_step() [with S = cxx::stack<tst::Key, tst::Value>]’
+  528 |     case Push: ok = do_push(i, k, v); break;
+      |                     ^~~~~~~
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/test_08_random.cpp:89:12:   required from ‘bool {anonymous}::Scenario<S>::run(int) [with S = cxx::stack<tst::Key, tst::Value>]’
+   89 |       if (!one_step())
+      |            ^~~~~~~~
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/test_08_random.cpp:577:22:   required from ‘void {anonymous}::run_variant(const char*, bool, bool) [with S = cxx::stack<tst::Key, tst::Value>]’
+  577 |     if (!scenario.run(steps_per_run()))
+      |          ~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/test_08_random.cpp:624:48:   required from here
+  624 |   run_variant<cxx::stack<tst::Key, tst::Value>>(
+      |   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+  625 |       "stack<Key, Value> + wyjątki", false, true);
+      |       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/build/include/stack.h:379:12: warning: structured binding declaration set but not used [-Wunused-but-set-variable]
+  379 |       auto [it_kv, created_kv] = k_key_map.try_emplace(global_id, v);
+      |            ^~~~~~~~~~~~~~~~~~~

@@ -1,0 +1,18 @@
+=== test_02_basic ===
+[ OK ] Nowy stos jest pusty, operacje na nim zgłaszają std::invalid_argument  (0.2 ms)
+[ OK ] Pusty stos const: size, count, front, front(k), cbegin/cend  (0.0 ms)
+[ OK ] push / front / pop działają w porządku LIFO  (0.0 ms)
+[ OK ] front() pozwala modyfikować wartość wierzchołka (i tylko ją)  (0.0 ms)
+[ OK ] front() i front() const zwracają referencje do tych samych obiektów  (0.0 ms)
+[ OK ] Element na wierzchołku ma klucz ostatnio wstawionego elementu  (0.0 ms)
+[ OK ] pop(k) usuwa element o kluczu k najbliższy wierzchołkowi  (0.0 ms)
+[ OK ] pop(k) dla nieobecnego klucza zgłasza invalid_argument i nie zmienia stosu  (0.0 ms)
+[FAIL] front(k) zwraca wartość elementu o kluczu k najbliższego wierzchołkowi  (0.0 ms)
+       test_02_basic.cpp:220: std::as_const(s).front(4) nie zgłosiło wyjątku std::invalid_argument
+[ OK ] front(k): modyfikacja przez referencję zmienia dokładnie jeden element  (0.0 ms)
+[ OK ] count(k) liczy wystąpienia i jest aktualizowane po każdej operacji  (0.0 ms)
+[ OK ] Ten sam klucz wielokrotnie, przeplatany z innymi kluczami  (0.1 ms)
+[ OK ] clear() usuwa wszystkie elementy, a stos nadaje się do dalszego użycia  (0.0 ms)
+
+[AWARIA] Zdjęcie wszystkich elementów zostawia pusty, w pełni używalny stos
+         przekroczono limit czasu testu (pętla nieskończona albo zbyt duża złożoność?)

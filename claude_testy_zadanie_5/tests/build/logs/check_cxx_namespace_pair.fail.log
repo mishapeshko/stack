@@ -1,0 +1,17 @@
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/compile_checks/cxx_namespace_pair.fail.cpp: In function ‘int main()’:
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/compile_checks/cxx_namespace_pair.fail.cpp:7:8: error: ‘pair’ is not a member of ‘cxx’; did you mean ‘std::pair’?
+    7 |   cxx::pair<int, int> p{1, 2};
+      |        ^~~~
+In file included from /usr/include/c++/14/tuple:38,
+                 from /usr/include/c++/14/functional:53,
+                 from /home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/build/include/stack.h:5,
+                 from /home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/compile_checks/cxx_namespace_pair.fail.cpp:4:
+/usr/include/c++/14/bits/stl_pair.h:89:12: note: ‘std::pair’ declared here
+   89 |     struct pair;
+      |            ^~~~
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/compile_checks/cxx_namespace_pair.fail.cpp:7:13: error: expected primary-expression before ‘int’
+    7 |   cxx::pair<int, int> p{1, 2};
+      |             ^~~
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/compile_checks/cxx_namespace_pair.fail.cpp:8:10: error: ‘p’ was not declared in this scope
+    8 |   return p.first;
+      |          ^

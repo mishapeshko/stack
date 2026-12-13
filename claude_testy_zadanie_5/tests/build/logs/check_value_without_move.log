@@ -1,0 +1,14 @@
+In file included from /home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/compile_checks/value_without_move.cpp:4:
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/build/include/stack.h: In instantiation of ‘void cxx::stack<K, V, C>::stack_impl::push(const K&, const V&) [with K = nomove::Key; V = nomove::Value; C = std::less<nomove::Key>]’:
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/build/include/stack.h:209:19:   required from ‘void cxx::stack<K, V, C>::push(const K&, const V&) [with K = nomove::Key; V = nomove::Value; C = std::less<nomove::Key>]’
+  209 |       p_impl->push(k, v);
+      |       ~~~~~~~~~~~~^~~~~~
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/compile_checks/exercise.h:12:9:   required from ‘int exercise(MakeKey, MakeValue) [with S = cxx::stack<nomove::Key, nomove::Value>; MakeKey = main()::<lambda(int)>; MakeValue = main()::<lambda(int)>]’
+   12 |   s.push(key(1), value(10));
+      |   ~~~~~~^~~~~~~~~~~~~~~~~~~
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/compile_checks/value_without_move.cpp:40:71:   required from here
+   40 |   std::printf("%d\n", exercise<cxx::stack<nomove::Key, nomove::Value>>(key, value));
+      |                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/build/include/stack.h:379:12: warning: structured binding declaration set but not used [-Wunused-but-set-variable]
+  379 |       auto [it_kv, created_kv] = k_key_map.try_emplace(global_id, v);
+      |            ^~~~~~~~~~~~~~~~~~~

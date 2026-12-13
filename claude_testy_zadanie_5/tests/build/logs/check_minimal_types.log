@@ -1,0 +1,29 @@
+In file included from /home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/compile_checks/minimal_types.cpp:4:
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/build/include/stack.h: In instantiation of ‘void cxx::stack<K, V, C>::stack_impl::push(const K&, const V&) [with K = minimal::Key; V = minimal::Value; C = minimal::Compare]’:
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/build/include/stack.h:209:19:   required from ‘void cxx::stack<K, V, C>::push(const K&, const V&) [with K = minimal::Key; V = minimal::Value; C = minimal::Compare]’
+  209 |       p_impl->push(k, v);
+      |       ~~~~~~~~~~~~^~~~~~
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/compile_checks/exercise.h:12:9:   required from ‘int exercise(MakeKey, MakeValue) [with S = cxx::stack<minimal::Key, minimal::Value, minimal::Compare>; MakeKey = main()::<lambda(int)>; MakeValue = main()::<lambda(int)>]’
+   12 |   s.push(key(1), value(10));
+      |   ~~~~~~^~~~~~~~~~~~~~~~~~~
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/compile_checks/minimal_types.cpp:15:78:   required from here
+   15 |   sum += exercise<cxx::stack<minimal::Key, minimal::Value, minimal::Compare>>(
+      |          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+   16 |       key, value);
+      |       ~~~~~~~~~~~                                                             
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/build/include/stack.h:379:12: warning: structured binding declaration set but not used [-Wunused-but-set-variable]
+  379 |       auto [it_kv, created_kv] = k_key_map.try_emplace(global_id, v);
+      |            ^~~~~~~~~~~~~~~~~~~
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/build/include/stack.h: In instantiation of ‘void cxx::stack<K, V, C>::stack_impl::push(const K&, const V&) [with K = minimal::Key; V = minimal::Value; C = std::less<minimal::Key>]’:
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/build/include/stack.h:209:19:   required from ‘void cxx::stack<K, V, C>::push(const K&, const V&) [with K = minimal::Key; V = minimal::Value; C = std::less<minimal::Key>]’
+  209 |       p_impl->push(k, v);
+      |       ~~~~~~~~~~~~^~~~~~
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/compile_checks/exercise.h:12:9:   required from ‘int exercise(MakeKey, MakeValue) [with S = cxx::stack<minimal::Key, minimal::Value>; MakeKey = main()::<lambda(int)>; MakeValue = main()::<lambda(int)>]’
+   12 |   s.push(key(1), value(10));
+      |   ~~~~~~^~~~~~~~~~~~~~~~~~~
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/compile_checks/minimal_types.cpp:17:60:   required from here
+   17 |   sum += exercise<cxx::stack<minimal::Key, minimal::Value>>(key, value);
+      |          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~
+/home/students/inf/t/tj479324/studia/cpp/stack/claude_testy_zadanie_5/tests/build/include/stack.h:379:12: warning: structured binding declaration set but not used [-Wunused-but-set-variable]
+  379 |       auto [it_kv, created_kv] = k_key_map.try_emplace(global_id, v);
+      |            ^~~~~~~~~~~~~~~~~~~
