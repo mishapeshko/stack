@@ -1,7 +1,13 @@
 #ifndef STACK_LIB_H
 #define STACK_LIB_H
-#include <bits/stdc++.h>
-//TODO FIX THE INCLUDES LATER
+
+#include <cstddef> // Used for std::size_t
+#include <functional> // Used for std::less
+#include <iterator> // Used for std::prev
+#include <map>
+#include <memory> // Used for std::shared_ptr, std::make_shared
+#include <stdexcept> // Used for invalid argument
+#include <utility> // Used for std::pair, std::move
 
 namespace cxx {
   template <typename K, typename V, typename C = std::less<K>>
@@ -11,7 +17,7 @@ namespace cxx {
     // PIMPL allows for easy implementation of COW (copy on write).
     struct stack_impl;
     std::shared_ptr<stack_impl> p_impl;
-    using stack_map = std::map<K, std::map<size_t, V>, C>;
+    using stack_map = std::map<K, std::map<std::size_t, V>, C>;
 
     // Member p_impl MUST be accessed using these accessors.
     stack_impl      & impl()       { return *p_impl; }
@@ -61,11 +67,11 @@ namespace cxx {
 
     //michal
     //O(1).
-    size_t size() const noexcept;
+    std::size_t size() const noexcept;
 
     //tymon
     //O(log n).
-    size_t count(K const &) const;
+    std::size_t count(K const &) const;
 
     //michal
     //O(1).
@@ -88,7 +94,9 @@ namespace cxx {
 
       // O(1)
       K const & operator*() const noexcept { return it->first; }
-      K const * operator->() const noexcept { return &it->first; }
+      K const * operator->() const noexcept {
+        return std::addressof(it->first);
+      }
 
       const_iterator & operator++() noexcept { ++it; return *this; }
       const_iterator operator++(int) noexcept { auto old = *this; ++it; return old; }
@@ -112,7 +120,7 @@ namespace cxx {
     //
     // Note: member references_exist is required to prevent modification of unrelated stacks.
 
-    using global_id_t = size_t;
+    using global_id_t = std::size_t;
     using stack_map = std::map<K, std::map<global_id_t, V>, C>;
 
     // Invariant: if a key is in m_stack, it's associated map is not empty.
@@ -121,7 +129,7 @@ namespace cxx {
 
     bool references_exist = false;
     global_id_t global_id = 0;
-    size_t count = 0;
+    std::size_t count = 0;
 
     stack_impl() = default;
 
@@ -145,7 +153,7 @@ namespace cxx {
     V       & front(K const &) noexcept;
     V const & front(K const &) const noexcept;
 
-    size_t count(K const &) const noexcept;
+    std::size_t count(K const &) const noexcept;
   };
 
   // Methods of stack.
@@ -240,7 +248,7 @@ namespace cxx {
 
   //O(log n).
   template <typename K, typename V, typename C>
-  size_t stack<K, V, C>::count(K const & k) const {
+  std::size_t stack<K, V, C>::count(K const & k) const {
     return p_impl->count(k);
   }
 
@@ -278,7 +286,7 @@ namespace cxx {
     impl().references_exist = true; // references_exist equals true because V is not const
     auto key_it = std::prev(impl().m_push_order.end());
     auto iter = key_it->second; // iterator to the map of the last added element
-    return make_pair(iter->first, std::prev(iter->second.end())); // element with the same key
+    return { iter->first, std::prev(iter->second.end())->second }; // element with the same key
     // are sorted with respect to the global id, so the last element of the map is the last element
     // of the stack
   }
@@ -291,12 +299,12 @@ namespace cxx {
     }
     auto key_it = std::prev(impl().m_push_order.end());
     auto iter = key_it->second;
-    return make_pair(iter->first, std::prev(iter->second.end()));
+    return { iter->first, std::prev(iter->second.end())->second };
   }
 
   // O(1)
   template <typename K, typename V, typename C>
-  size_t stack<K, V, C>::size() const noexcept {
+  std::size_t stack<K, V, C>::size() const noexcept {
     return p_impl ? p_impl->m_push_order.size() : 0;
   }
 
@@ -378,16 +386,4 @@ namespace cxx {
 
 }
 
-
-//TODO figure out what the iterators are supposed to be/do/etc. if it's a struct/class etc etc
-        /*
-Iterator const_iterator umożliwia przeglądanie zbioru kluczy w kolejności określonej przez obiekt funkcyjny typu C. Ten iterator służy jedynie do przeglądania kluczy i za jego pomocą nie wolno modyfikować stosu. Jeśli nie nastąpiło skopiowanie stosu, to iterator pozostaje ważny. Iterator musi spełniać koncept std::forward_iterator. Przeglądanie wszystkich kluczy w czasie O(n)
-.
-
- 
-
-Metody cbegin i cend zwracają const_iterator wskazujący odpowiednio na pierwszy i za ostatni klucz trzymany na stosie, według kolejności określonej przez obiekt funkcyjny typu C.
-
-Iteratory powinny udostępniać operatory przypisania =, porównania == i !=, prefiksowy i postfiksowy ++ oraz dostępu do wartości * i ->. Wszelkie operacje w czasie O(logn)
-.*/
 #endif
