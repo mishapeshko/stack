@@ -24,8 +24,10 @@ namespace cxx {
     stack_impl const& impl() const { return *p_impl; }
 
     // This is a helper function that helps reduce code and (mostly) comment clutter.
+    // It is not const, as per COW semantics, only a write necessitates a copy.
+    // And write methods are not const.
     // ASSUMPTION: the caller has saved a copy of p_impl.
-    void detach_if_shared() const;
+    void detach_if_shared();
 
   public:
     //michal
@@ -71,7 +73,7 @@ namespace cxx {
 
     //tymon
     //O(log n).
-    std::size_t count(K const &) const;
+    std::size_t count(K const &) const noexcept;
 
     //michal
     //O(1).
@@ -120,6 +122,8 @@ namespace cxx {
     //
     // Note: member references_exist is required to prevent modification of unrelated stacks.
 
+    // TODO make the using stack_map nicer, it's declared twice in parent/here
+    //using stack_map = std::map<K, std::map<std::size_t, V>, C>;
     using global_id_t = std::size_t;
     using stack_map = std::map<K, std::map<global_id_t, V>, C>;
 
@@ -129,13 +133,12 @@ namespace cxx {
 
     bool references_exist = false;
     global_id_t global_id = 0;
-    std::size_t count = 0;
 
     stack_impl() = default;
 
     // O(nlogn)
     stack_impl(stack_impl const& other)
-        : m_stack(other.m_stack), global_id(other.global_id), count(other.count) {
+        : m_stack(other.m_stack), global_id(other.global_id) {
       for (auto it = m_stack.begin(); it != m_stack.end(); ++it) {
         for (auto const& entry : it->second) {
           m_push_order.emplace(entry.first, it); // O(log n)
@@ -159,12 +162,12 @@ namespace cxx {
   // Methods of stack.
 
   template <typename K, typename V, typename C>
-  void stack<K, V, C>::detach_if_shared() const {
+  void stack<K, V, C>::detach_if_shared() {
     // A copy of the underlying stack is required only if the underlying stack is shared.
     // (compare with 2, because of the saved copy)
 
     if (p_impl.use_count() > 2) {
-      p_impl = std::make_shared(*p_impl);
+      p_impl = std::make_shared<stack_impl>(*p_impl);
     }
   }
 
@@ -204,6 +207,7 @@ namespace cxx {
     }
     catch (...) {
       p_impl = previous_p_impl;
+      throw;
     }
   }
 
@@ -223,6 +227,7 @@ namespace cxx {
     }
     catch (...) {
       p_impl = previous_p_impl;
+      throw;
     }
   }
 
@@ -238,6 +243,7 @@ namespace cxx {
     }
     catch (...) {
       p_impl = previous_p_impl;
+      throw;
     }
   }
 
@@ -248,7 +254,7 @@ namespace cxx {
 
   //O(log n).
   template <typename K, typename V, typename C>
-  std::size_t stack<K, V, C>::count(K const & k) const {
+  std::size_t stack<K, V, C>::count(K const & k) const noexcept {
     return p_impl->count(k);
   }
 
@@ -329,7 +335,7 @@ namespace cxx {
   template <typename K, typename V, typename C>
   void stack<K, V, C>::stack_impl::push(K const & k, V const & v) {
     // If this throws, then the state is not changed (and the caller catches the exception).
-    auto [it, created] = m_stack.try_emplace(k, {});
+    auto [it, created] = m_stack.try_emplace(k);
     auto &k_key_map = it->second;
 
     try {
@@ -349,14 +355,14 @@ namespace cxx {
 
   template <typename K, typename V, typename C>
   void stack<K, V, C>::stack_impl::pop(K const & k) noexcept {
-    auto &k_key_map = m_stack[K];
+    auto &k_key_map = m_stack[k];
     auto &[id, value] = *k_key_map.rbegin();
 
     // Remove the front-most value with the given key.
     m_push_order.erase(id);
 
     // Remove the value and free memory held by the empty key.
-    k_key_map.erase(k_key_map.rbegin());
+    k_key_map.erase(std::prev(k_key_map.end()));
     if (k_key_map.empty()) {
       m_stack.erase(k);
     }
@@ -364,7 +370,7 @@ namespace cxx {
 
   template <typename K, typename V, typename C>
   bool stack<K, V, C>::stack_impl::contains(K const & k) const noexcept {
-    return m_stack.contains(K);
+    return m_stack.contains(k);
   }
 
   template <typename K, typename V, typename C>
@@ -379,7 +385,7 @@ namespace cxx {
   }
 
   template <typename K, typename V, typename C>
-  stack<K, V, C>::stack_impl::count(K const & k) const noexcept {
+  std::size_t stack<K, V, C>::stack_impl::count(K const & k) const noexcept {
     auto it = m_stack.find(k);
     return it == m_stack.end() ? 0 : it->second.size();
   }
