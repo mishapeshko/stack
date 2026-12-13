@@ -88,7 +88,9 @@ namespace cxx {
 
       // O(1)
       K const & operator*() const noexcept { return it->first; }
-      K const * operator->() const noexcept { return &it->first; }
+      K const * operator->() const noexcept {
+        return std::addressof(it->first);
+      }
 
       const_iterator & operator++() noexcept { ++it; return *this; }
       const_iterator operator++(int) noexcept { auto old = *this; ++it; return old; }
@@ -275,7 +277,7 @@ namespace cxx {
     impl().references_exist = true; // references_exist equals true because V is not const
     auto key_it = std::prev(impl().m_push_order.end());
     auto iter = key_it->second; // iterator to the map of the last added element
-    return make_pair(iter->first, std::prev(iter->second.end())); // element with the same key
+    return { iter->first, std::prev(iter->second.end())->second }; // element with the same key
     // are sorted with respect to the global id, so the last element of the map is the last element
     // of the stack
   }
@@ -288,7 +290,7 @@ namespace cxx {
     }
     auto key_it = std::prev(impl().m_push_order.end());
     auto iter = key_it->second;
-    return make_pair(iter->first, std::prev(iter->second.end()));
+    return { iter->first, std::prev(iter->second.end())->second };
   }
 
   // O(1)
